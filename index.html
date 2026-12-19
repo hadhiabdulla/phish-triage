@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhishTriage - read the headers before you click</title>
+<meta name="description" content="Paste a raw email source and see the header, link and language signals behind a phishing suspicion, each one explained. Runs entirely in the browser.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap title-row">
+    <h1>PhishTriage</h1>
+    <span class="tagline">Paste a raw email. See why it might be a phish, one reason at a time.</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="layout">
+    <section class="panel" aria-labelledby="input-heading">
+      <h2 id="input-heading">The message</h2>
+      <p class="hint">Open the message, choose <em>View source</em> (or <em>Show original</em>), copy everything and paste it here. In Gmail that is the three dots next to Reply. Nothing leaves this page.</p>
+      <label for="source" class="sr-only">Raw email source</label>
+      <textarea id="source" spellcheck="false" placeholder="From: ...&#10;Reply-To: ...&#10;Authentication-Results: ...&#10;&#10;Body text here"></textarea>
+      <div class="buttons">
+        <button class="primary" id="analyse" type="button">Read the message</button>
+        <button id="sample" type="button">Load a suspicious sample</button>
+        <button id="clear" type="button">Clear</button>
+        <span class="count" id="count"></span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="result-heading">
+      <h2 id="result-heading">What it found</h2>
+      <div id="result" aria-live="polite">
+        <p class="empty">Nothing read yet. Paste a message and press <strong>Read the message</strong>.</p>
+      </div>
+      <p class="caveat">This reads headers, text and links only. It cannot see sender reputation, your history with the sender, or what happens after a click, so a low score is not a clean bill of health and a high score is not proof. Every signal lists the evidence it used.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">No account, no server, no network calls. The whole tool is three small modules and a page of HTML.</div>
+</footer>
+
+<script src="core/parse.js"></script>
+<script src="core/signals.js"></script>
+<script src="core/score.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
